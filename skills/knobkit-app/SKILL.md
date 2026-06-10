@@ -7,6 +7,11 @@ description: >
   "scaffold a knobkit app", "add a knobkit UI", "I want a widget app", or describes an interactive
   AI/ML web app to stand up quickly (chatbot, image describer, form→table→chart, live transcription,
   webcam filter). Triggers even when "knobkit" isn't named but the app shape matches.
+license: MIT
+compatibility: Requires Node ≥ 22 and npm, and an agent with shell + file access (to scaffold, install, and typecheck projects).
+metadata:
+  author: Alain Brown
+  version: "1.0"
 ---
 
 # Build a knobkit app
@@ -148,12 +153,10 @@ live preview (right), on **either tier**. A file picker switches between the pro
 edits save to disk and the preview updates, and they round-trip — when **you** (the agent) edit a file,
 the change shows up in the open editor too. Ideal for the tweak → see → refine loop.
 
-After the app runs, offer it via AskUserQuestion:
-- header: "Live REPL?"
-- question: "Want a live editor + preview to refine the app interactively?"
-- options:
-  - "Yes, open the playground" — run `knobkit playground` (`--port <n>` changes the default 4317)
-  - "No, plain dev server" — keep `knobkit dev`
+After the app runs, ask the user whether they want a live editor + preview to refine the app
+interactively (offer the choice however your harness asks the user — a prompt or a structured
+question). If yes, run `knobkit playground` (`--port <n>` changes the default 4317); otherwise keep
+`knobkit dev`.
 
 It's an **option, not the default** — for headless/CI or users who prefer their own editor, plain
 `knobkit dev` is right. **Requires knobkit ≥ 0.0.6**; on older knobkit fall back to `knobkit dev`.
