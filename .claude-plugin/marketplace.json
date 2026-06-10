@@ -1,0 +1,16 @@
+{
+  "name": "knobkit-skills",
+  "owner": { "name": "Alain Brown" },
+  "metadata": {
+    "description": "Skills for building knobkit apps — widget + event web apps that run in the browser or on a stateless Node server.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "knobkit-app",
+      "description": "Build a runnable knobkit app fast: scaffold the project, pick the mount vs serve tier, author demo.tsx with the correct authoring API, and run it.",
+      "source": "./",
+      "skills": ["./skills/knobkit-app"]
+    }
+  ]
+}
